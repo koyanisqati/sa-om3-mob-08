@@ -1,0 +1,32 @@
+{
+  "date": "2026-12-17",
+  "utc_offset": "+03:00",
+  "clock_start": "11:59:55",
+  "profiles": [
+    {"id":"U-01","role":"driver","name":"Анна"},
+    {"id":"U-02","role":"driver","name":"Борис"},
+    {"id":"OP-01","role":"operator","name":"Оператор"}
+  ],
+  "vehicle": {"id":"V-77","plate":"А123ВС 77","source":"telematics","external_id":"ext-77","blocked":false,"available":false},
+  "rental": {"rental_id":"R-1042","user_id":"U-01","vehicle_id":"V-77","started_at":"11:40:00","status":"ACTIVE"},
+  "request": {"attempt_id":"E-01","request_key":"K-01","requested_at":"12:00:00","photo_id":"P-01"},
+  "photos": [
+    {"photo_id":"P-01","captured_at":"11:59:58","phone_lat":55.75121,"phone_lon":37.61741,"uploaded_at":"12:00:12","bytes":640000,"scene":"А123ВС 77 в разметке разрешённой стоянки у таблички А7"},
+    {"photo_id":"P-02","captured_at":"12:00:15","phone_lat":55.75124,"phone_lon":37.61746,"uploaded_at":"12:00:17","bytes":510000,"scene":"Вид сбоку, табличка вне кадра"}
+  ],
+  "telemetry": {"event_id":"T-01","external_id":"ext-77","measured_at":"12:00:02","doors_closed":true,"engine_on":false,"lat":55.75120,"lon":37.61740},
+  "map": {"answered_at":"12:00:03","allowed":true},
+  "billing": {"operation_id":"B-01","effective_end_at":"12:00:03","confirmed_at":"12:00:04","amount":240,"currency":"RUB"},
+  "modes": {
+    "normal": {},
+    "telemetry_timeout": {"suppress_telemetry":true,"suppress_map":true},
+    "billing_lost": {"drop_first_replies":3,"billing":{"confirmed_at":"12:00:19"},"expected_sends":["12:00:03","12:00:08","12:00:13","12:00:18"]},
+    "gps_dispute": {
+      "telemetry":{"lat":55.75190,"lon":37.61890},
+      "map":{"allowed":false},
+      "repeat_measurement":{"event_id":"T-02","measured_at":"12:00:06","map_answered_at":"12:00:07"},
+      "review":{"opened_at":"12:00:06","extra_photo_id":"P-02","selected_photo_id":"P-01","resolved_at":"12:00:20"},
+      "billing":{"effective_end_at":"12:00:06","confirmed_at":"12:00:24"}
+    }
+  }
+}
